@@ -27,7 +27,7 @@ public class MonitoringImp implements Monitoring {
 	private String[] servicesList;
 
 	@Override
-	public void monitoringServices() {
+	public List<DataServiceStatus> monitoringServices() {
 		List<DataServiceStatus> servicesInactiveList = new ArrayList<>();
 		for (int i=0;i<servicesList.length;i++) {
 			Health healt = getHealthService(servicesList[i]);
@@ -38,6 +38,7 @@ public class MonitoringImp implements Monitoring {
 			}
 		}
 		notifyFailed(servicesInactiveList);
+		return servicesInactiveList;
 	}
 	
 	@Override

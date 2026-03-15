@@ -7,7 +7,7 @@ import pe.com.softlite.dtos.Health;
 
 public interface Monitoring {
 	
-	public void monitoringServices();
+	public List<DataServiceStatus> monitoringServices();
 	
 	public Health getHealthService(String uri);
 	

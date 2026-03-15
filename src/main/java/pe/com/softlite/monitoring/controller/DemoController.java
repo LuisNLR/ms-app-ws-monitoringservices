@@ -1,5 +1,9 @@
 package pe.com.softlite.monitoring.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,16 +14,18 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import pe.com.softlite.dtos.DataServiceStatus;
 import pe.com.softlite.dtos.DatosSalidaFail;
 import pe.com.softlite.dtos.DatosSalidaOk;
 import pe.com.softlite.dtos.Entrada;
 import pe.com.softlite.dtos.EntradaSMS;
 import pe.com.softlite.dtos.RespuestaFail;
 import pe.com.softlite.dtos.RespuestaOK;
+import pe.com.softlite.monitoring.service.Monitoring;
+
 import com.vonage.client.VonageClient;
 import com.vonage.client.sms.MessageStatus;
 import com.vonage.client.sms.SmsSubmissionResponse;
-import com.vonage.client.sms.SmsSubmissionResponseMessage;
 import com.vonage.client.sms.messages.TextMessage;
 
 
@@ -29,6 +35,17 @@ public class DemoController {
 	
 	public static final String MSJ_SUCCESS = "Validación exitosa, datos ingresados validado correctamente";
 	
+	@Autowired
+	private Monitoring monitoring;
+	
+	@GetMapping("/getServicesInactives")
+	public ResponseEntity<List<DataServiceStatus>> getServicesInactives() {
+		try {
+			return new ResponseEntity<>(monitoring.monitoringServices(), HttpStatus.OK);
+		} catch (Exception e) {
+			return new ResponseEntity<>(new ArrayList<>(), HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
 	
 	@GetMapping("/practice")
 	public ResponseEntity<String> sendNotifications() {
